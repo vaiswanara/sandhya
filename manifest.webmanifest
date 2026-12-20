@@ -1,0 +1,31 @@
+{
+  "name": "Sandhya Kaala",
+  "short_name": "Sandhya Kaala",
+  "description": "Pratah, Madhyahnikam and Sayam Sandhyavandana times with countdown.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fffaf3",
+  "theme_color": "#7c2d12",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
