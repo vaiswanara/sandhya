@@ -59,14 +59,14 @@
         margin: 0 0 16px;
       }
       .app-logo {
-        flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
+        flex: 0 0 auto; width: 65px; height: 65px; border-radius: 50%;
         object-fit: cover; background: #fff;
         box-shadow: 0 1px 4px rgba(0,0,0,.18);
       }
       .app-title {
         flex: 1 1 auto; min-width: 0;
         font-family: "Noto Serif Telugu", "Noto Serif Kannada", Georgia, serif;
-        font-size: clamp(27px, 7.2vw, 40px); line-height: 1.2; font-weight: 700;
+        font-size: clamp(25px, 6.8vw, 40px); line-height: 1.2; font-weight: 700;
         letter-spacing: -.01em; white-space: nowrap;
         margin: 0;
       }
@@ -288,8 +288,9 @@
         .place-dialog { padding: 18px 16px 16px; max-height: 94dvh; border-radius: 16px; }
         .build-note { bottom: -16px; margin: 14px -16px -16px; padding: 9px 16px 12px; }
         .control-button { font-size: 14.5px; padding: 0 10px; gap: 7px; }
-        .app-header { gap: 10px; }
-        .app-logo { width: 48px; height: 48px; }
+        .app-header { gap: 8px; }
+        .app-title { font-size: clamp(23px, 7vw, 32px); }
+        .app-logo { width: 60px; height: 60px; }
         .map-box { height: 200px; }
       }
 
@@ -341,6 +342,9 @@
       .fact-label { margin: 0; font-size: 13px; color: var(--muted); }
       .fact-value { margin: 2px 0 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
       .fact-value.alert { color: var(--accent); }
+      .fact-label sup { color: var(--accent); font-weight: 700; }
+      .fact-footnote { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+      .fact-footnote[hidden] { display: none; }
       @media (min-width: 620px) {
         .status-facts { grid-template-columns: repeat(4, 1fr); }
       }
@@ -481,22 +485,20 @@
       <section class="status" id="statusBox" aria-labelledby="statusTitle">
         <p class="status-label" id="statusLabel">Current status</p>
         <h1 id="statusTitle">Calculating times…</h1>
-        <p class="status-range" id="statusRange"></p>
         <p class="status-note" id="statusNote"></p>
 
         <div class="countdown">
           <p class="countdown-label" id="countdownLabel"></p>
           <p class="countdown-value" id="countdownValue">--:--:--</p>
-          <p class="countdown-units" id="countdownUnits">Hours : Minutes : Seconds</p>
         </div>
 
         <div class="status-facts">
           <div>
-            <p class="fact-label" id="factAlertLabel">Alert time (5 minutes before)</p>
+            <p class="fact-label" id="factAlertLabel">Alert Time <sup>*</sup></p>
             <p class="fact-value alert" id="factAlert">—</p>
           </div>
           <div>
-            <p class="fact-label" id="factStartLabel">Start time</p>
+            <p class="fact-label" id="factStartLabel">Sandhya Starts</p>
             <p class="fact-value" id="factStart">—</p>
           </div>
           <div>
@@ -504,10 +506,11 @@
             <p class="fact-value" id="factMid">—</p>
           </div>
           <div>
-            <p class="fact-label" id="factEndLabel">End time</p>
+            <p class="fact-label" id="factEndLabel">Sandhya Ends</p>
             <p class="fact-value" id="factEnd">—</p>
           </div>
         </div>
+        <p class="fact-footnote" id="factFootnote">* 5 minutes before</p>
       </section>
 
       <section class="day" aria-labelledby="todayHead">
@@ -538,7 +541,7 @@
         <p id="methodP4"></p>
       </section>
 
-      <footer class="build-footer" id="buildFooter">Build 2026.12.20-8 · Sandhya Kaala</footer>
+      <footer class="build-footer" id="buildFooter">Build 2026.12.20-9 · Sandhya Kaala</footer>
     </main>
 
 
@@ -645,11 +648,11 @@
         </div>
 
         <p class="tz-note" id="tzNote">All times are shown in the selected place's time zone.</p>
-        <p class="build-note" id="buildNote">Build 2026.12.20-8 · offline place list built into the app (108,311 places)</p>
+        <p class="build-note" id="buildNote">Build 2026.12.20-9 · offline place list built into the app (108,311 places)</p>
       </div>
     </div>
 
-    <section class="widget" id="widgetSection" aria-label="Next Sandhyavandanam">
+    <section class="widget" id="widgetSection" aria-label="Next Sandhya">
       <p class="w-label" id="wLabel">Sandhya Kaala</p>
       <p class="w-title" id="wTitle">—</p>
       <p class="w-time" id="wTime">—</p>
@@ -111940,7 +111943,7 @@ dPFDeaFQgEXU
             findingName: "Finding the place name…",
             nameNotFound: "No place name was found for these coordinates.",
             searchCredit: "Place data: GeoNames (CC BY 4.0) and © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-8 · offline place list built into the app (108,311 places)",
+            buildNote: "Build 2026.12.20-9 · offline place list built into the app (108,311 places)",
             langName: "English",
             chooseLanguage: "Choose language",
             changeLanguage: "Change language",
@@ -111955,13 +111958,13 @@ dPFDeaFQgEXU
             currentTime: "Current time",
             calculating: "Calculating times…",
             statusNow: "Current status",
-            next: "Next Sandhyavandanam",
+            next: "Next Sandhya",
             alertArrived: "Alert time has arrived",
-            units: "Hours : Minutes : Seconds",
-            alertFact: "Alert time (5 minutes before)",
-            startFact: "Start time",
+            alertFact: "Alert Time",
+            alertFootnote: "* 5 minutes before",
+            startFact: "Sandhya Starts",
             midFact: "Midpoint",
-            endFact: "End time",
+            endFact: "Sandhya Ends",
             today: "Today",
             tomorrow: "Tomorrow",
             methodHead: "How the times are calculated",
@@ -111974,15 +111977,16 @@ dPFDeaFQgEXU
             nextTag: "Next",
             alertWord: "Alert",
             noneWord: "None",
-            widgetLabel: "Next Sandhyavandanam",
+            widgetLabel: "Next Sandhya",
             sandhyavandanam: "Sandhyavandanam",
             weekdays: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
             months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+            monthsShort: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
             dayParts: ["night","morning","afternoon","evening","night"],
             windows: {
-              pratah:  { name: "Pratah Sandhyavandanam", short: "Pratah Sandhya", mid: "Sunrise",    midTo: "sunrise" },
+              pratah:  { name: "Pratah Sandhya", short: "Pratah Sandhya", mid: "Sunrise",    midTo: "sunrise" },
               madhyah: { name: "Madhyahnikam",           short: "Madhyahnikam",   mid: "Solar noon", midTo: "solar noon" },
-              sayam:   { name: "Sayam Sandhyavandanam",  short: "Sayam Sandhya",  mid: "Sunset",     midTo: "sunset" }
+              sayam:   { name: "Sayam Sandhya",  short: "Sayam Sandhya",  mid: "Sunset",     midTo: "sunset" }
             },
             titleInProgress: function (name) { return name + " is in progress"; },
             noteToMid: function (mid, midTime, endTime) {
@@ -112054,7 +112058,7 @@ dPFDeaFQgEXU
             findingName: "ಸ್ಥಳದ ಹೆಸರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಿದ್ದೇನೆ…",
             nameNotFound: "ಈ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಕ್ಕೆ ಸ್ಥಳದ ಹೆಸರು ಸಿಗಲಿಲ್ಲ.",
             searchCredit: "ಸ್ಥಳ ಮಾಹಿತಿ: GeoNames (CC BY 4.0) ಮತ್ತು © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-8 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
+            buildNote: "Build 2026.12.20-9 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
             langName: "ಕನ್ನಡ",
             chooseLanguage: "ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
             changeLanguage: "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
@@ -112069,13 +112073,13 @@ dPFDeaFQgEXU
             currentTime: "ಈಗಿನ ಸಮಯ",
             calculating: "ಸಮಯಗಳನ್ನು ಲೆಕ್ಕಹಾಕುತ್ತಿದ್ದೇನೆ…",
             statusNow: "ಈಗಿನ ಸ್ಥಿತಿ",
-            next: "ಮುಂದಿನ ಸಂಧ್ಯಾವಂದನೆ",
+            next: "ಮುಂದಿನ ಸಂಧ್ಯಾ",
             alertArrived: "ಎಚ್ಚರಿಕೆ ಸಮಯ ಬಂದಿದೆ",
-            units: "ಗಂಟೆಗಳು : ನಿಮಿಷಗಳು : ಸೆಕೆಂಡುಗಳು",
-            alertFact: "ಎಚ್ಚರಿಕೆ ಸಮಯ (5 ನಿಮಿಷಗಳ ಮೊದಲು)",
-            startFact: "ಪ್ರಾರಂಭ ಸಮಯ",
+            alertFact: "ಎಚ್ಚರಿಕೆ ಸಮಯ",
+            alertFootnote: "* 5 ನಿಮಿಷಗಳ ಮೊದಲು",
+            startFact: "ಸಂಧ್ಯಾ ಪ್ರಾರಂಭ",
             midFact: "ಮಧ್ಯ ಸಮಯ",
-            endFact: "ಮುಕ್ತಾಯ ಸಮಯ",
+            endFact: "ಸಂಧ್ಯಾ ಮುಕ್ತಾಯ",
             today: "ಇಂದು",
             tomorrow: "ನಾಳೆ",
             methodHead: "ಸಮಯಗಳ ಪದ್ಧತಿ",
@@ -112088,15 +112092,16 @@ dPFDeaFQgEXU
             nextTag: "ಮುಂದಿನದು",
             alertWord: "ಎಚ್ಚರಿಕೆ",
             noneWord: "ಇಲ್ಲ",
-            widgetLabel: "ಮುಂದಿನ ಸಂಧ್ಯಾವಂದನೆ",
+            widgetLabel: "ಮುಂದಿನ ಸಂಧ್ಯಾ",
             sandhyavandanam: "ಸಂಧ್ಯಾವಂದನೆ",
             weekdays: ["ಭಾನುವಾರ","ಸೋಮವಾರ","ಮಂಗಳವಾರ","ಬುಧವಾರ","ಗುರುವಾರ","ಶುಕ್ರವಾರ","ಶನಿವಾರ"],
             months: ["ಜನವರಿ","ಫೆಬ್ರವರಿ","ಮಾರ್ಚ್","ಏಪ್ರಿಲ್","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗಸ್ಟ್","ಸೆಪ್ಟೆಂಬರ್","ಅಕ್ಟೋಬರ್","ನವೆಂಬರ್","ಡಿಸೆಂಬರ್"],
+            monthsShort: ["ಜನ","ಫೆಬ್","ಮಾರ್ಚ್","ಏಪ್ರಿ","ಮೇ","ಜೂನ್","ಜುಲೈ","ಆಗ","ಸೆಪ್","ಅಕ್ಟ್","ನವಂ","ಡಿಸೆಂ"],
             dayParts: ["ರಾತ್ರಿ","ಬೆಳಗ್ಗೆ","ಮಧ್ಯಾಹ್ನ","ಸಂಜೆ","ರಾತ್ರಿ"],
             windows: {
-              pratah:  { name: "ಪ್ರಾತಃ ಸಂಧ್ಯಾವಂದನೆ", short: "ಪ್ರಾತಃ ಸಂಧ್ಯಾ", mid: "ಸೂರ್ಯೋದಯ",    midTo: "ಸೂರ್ಯೋದಯಕ್ಕೆ" },
+              pratah:  { name: "ಪ್ರಾತಃ ಸಂಧ್ಯಾ", short: "ಪ್ರಾತಃ ಸಂಧ್ಯಾ", mid: "ಸೂರ್ಯೋದಯ",    midTo: "ಸೂರ್ಯೋದಯಕ್ಕೆ" },
               madhyah: { name: "ಮಾಧ್ಯಾಹ್ನಿಕ",          short: "ಮಾಧ್ಯಾಹ್ನಿಕ",    mid: "ಸೌರ ಮಧ್ಯಾಹ್ನ", midTo: "ಸೌರ ಮಧ್ಯಾಹ್ನಕ್ಕೆ" },
-              sayam:   { name: "ಸಾಯಂ ಸಂಧ್ಯಾವಂದನೆ",   short: "ಸಾಯಂ ಸಂಧ್ಯಾ",   mid: "ಸೂರ್ಯಾಸ್ತ",     midTo: "ಸೂರ್ಯಾಸ್ತಕ್ಕೆ" }
+              sayam:   { name: "ಸಾಯಂ ಸಂಧ್ಯಾ",   short: "ಸಾಯಂ ಸಂಧ್ಯಾ",   mid: "ಸೂರ್ಯಾಸ್ತ",     midTo: "ಸೂರ್ಯಾಸ್ತಕ್ಕೆ" }
             },
             titleInProgress: function (name) { return name + " ಸಮಯ ನಡೆಯುತ್ತಿದೆ"; },
             noteToMid: function (mid, midTime, endTime) {
@@ -112168,7 +112173,7 @@ dPFDeaFQgEXU
             findingName: "స్థలం పేరు కనుగొంటున్నాను…",
             nameNotFound: "ఈ అక్షాంశ-రేఖాంశాలకు స్థలం పేరు దొరకలేదు.",
             searchCredit: "స్థల సమాచారం: GeoNames (CC BY 4.0) మరియు © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-8 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
+            buildNote: "Build 2026.12.20-9 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
             langName: "తెలుగు",
             chooseLanguage: "భాషను ఎంచుకోండి",
             changeLanguage: "భాష మార్చండి",
@@ -112183,13 +112188,13 @@ dPFDeaFQgEXU
             currentTime: "ప్రస్తుత సమయం",
             calculating: "సమయాలు లెక్కిస్తున్నాను…",
             statusNow: "ఇప్పటి స్థితి",
-            next: "తదుపరి సంధ్యావందనం",
+            next: "తదుపరి సంధ్య",
             alertArrived: "హెచ్చరిక సమయం వచ్చింది",
-            units: "గంటలు : నిమిషాలు : సెకన్లు",
-            alertFact: "హెచ్చరిక సమయం (5 నిమిషాల ముందు)",
-            startFact: "ప్రారంభ సమయం",
+            alertFact: "హెచ్చరిక సమయం",
+            alertFootnote: "* 5 నిమిషాల ముందు",
+            startFact: "సంధ్య ప్రారంభం",
             midFact: "మధ్య సమయం",
-            endFact: "ముగింపు సమయం",
+            endFact: "సంధ్య ముగింపు",
             today: "ఈరోజు",
             tomorrow: "రేపు",
             methodHead: "సమయాల పద్ధతి",
@@ -112202,15 +112207,16 @@ dPFDeaFQgEXU
             nextTag: "తదుపరి",
             alertWord: "హెచ్చరిక",
             noneWord: "లేదు",
-            widgetLabel: "తదుపరి సంధ్యావందనం",
+            widgetLabel: "తదుపరి సంధ్య",
             sandhyavandanam: "సంధ్యావందనం",
             weekdays: ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"],
             months: ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబరు","అక్టోబరు","నవంబరు","డిసెంబరు"],
+            monthsShort: ["జన","ఫిబ్ర","మార్చి","ఏప్రి","మే","జూన్","జులై","ఆగ","సెప్","అక్టో","నవం","డిసెం"],
             dayParts: ["రాత్రి","ఉదయం","మధ్యాహ్నం","సాయంత్రం","రాత్రి"],
             windows: {
-              pratah:  { name: "ప్రాతః సంధ్యావందనం", short: "ప్రాతః సంధ్య", mid: "సూర్యోదయం",    midTo: "సూర్యోదయానికి" },
+              pratah:  { name: "ప్రాతః సంధ్య", short: "ప్రాతః సంధ్య", mid: "సూర్యోదయం",    midTo: "సూర్యోదయానికి" },
               madhyah: { name: "మాధ్యాహ్నికం",        short: "మాధ్యాహ్నికం",  mid: "సౌర మధ్యాహ్నం", midTo: "సౌర మధ్యాహ్నానికి" },
-              sayam:   { name: "సాయం సంధ్యావందనం",   short: "సాయం సంధ్య",    mid: "సూర్యాస్తమయం",  midTo: "సూర్యాస్తమయానికి" }
+              sayam:   { name: "సాయం సంధ్య",   short: "సాయం సంధ్య",    mid: "సూర్యాస్తమయం",  midTo: "సూర్యాస్తమయానికి" }
             },
             titleInProgress: function (name) { return name + " సమయం నడుస్తోంది"; },
             noteToMid: function (mid, midTime, endTime) {
@@ -112874,7 +112880,7 @@ dPFDeaFQgEXU
           return new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d)).getUTCDay();
         }
         function dateLabel(ymd) {
-          return L().weekdays[weekdayOf(ymd)] + ", " + ymd.d + " " + L().months[ymd.m - 1] + " " + ymd.y;
+          return L().weekdays[weekdayOf(ymd)] + ", " + pad2(ymd.d) + "-" + L().monthsShort[ymd.m - 1] + "-" + ymd.y;
         }
 
         /* ---- formatting (place wall clock, English digits in every language) ---- */
@@ -113078,8 +113084,8 @@ dPFDeaFQgEXU
           $("searchCredit").appendChild(creditLink);
           syncPlaceControls();
           $("clockLine").setAttribute("aria-label", s.currentTime);
-          $("countdownUnits").textContent = s.units;
-          $("factAlertLabel").textContent = s.alertFact;
+          $("factAlertLabel").innerHTML = s.alertFact + " <sup>*</sup>";
+          $("factFootnote").textContent = s.alertFootnote;
           $("factStartLabel").textContent = s.startFact;
           $("factMidLabel").textContent = s.midFact;
           $("factEndLabel").textContent = s.endFact;
@@ -113176,7 +113182,7 @@ dPFDeaFQgEXU
           }
 
           $("todayLine").textContent = dateLabel(today.ymd);
-          $("clockLine").textContent = s.currentTime + ": " + fmtClockSeconds(nowMs);
+          $("clockLine").textContent = "· " + fmtClockSeconds(nowMs);
           var tzText = s.tzWord + ": " + tzFullLabel(nowMs);
           $("tzLine").textContent = tzText;
           if (tzText !== lastTzText) {
@@ -113206,19 +113212,12 @@ dPFDeaFQgEXU
             else box.classList.remove("is-now");
             label = alertPassed ? s.alertArrived : s.next;
             title = t.name;
-            if (w.alert && alertPassed) {
-              note = s.noteBeforeAlertPassed(fmtTime(w.alert), fmtTime(w.start));
-            } else if (w.alert) {
-              note = s.noteBeforeAlert(fmtTime(w.alert), fmtTime(w.start));
-            } else {
-              note = s.noteBeforeNoAlert(fmtTime(w.start), t.mid, fmtTime(w.midpoint));
-            }
+            note = "";
             countLabel = s.countBefore(t.short);
           }
 
           $("statusLabel").textContent = label;
           $("statusTitle").textContent = title;
-          $("statusRange").textContent = fmtRange(w.start, w.end);
           $("statusNote").textContent = note;
           $("countdownLabel").textContent = countLabel;
           $("countdownValue").textContent = fmtCountdown(state.target - nowMs);
@@ -113228,6 +113227,7 @@ dPFDeaFQgEXU
           $("factMidLabel").textContent = t.mid;
           $("factMid").textContent = fmtTime(w.midpoint);
           $("factEnd").textContent = fmtTime(w.end);
+          $("factFootnote").hidden = !w.alert;
 
           /* widget (follows the selected language; no tabs on the widget) */
           var wSize = document.documentElement.dataset.hatchSize || "";
