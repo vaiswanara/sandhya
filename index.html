@@ -139,7 +139,8 @@
       }
       .sankalpa-modal { align-items: center; }
       .sankalpa-dialog { width: min(440px, 100%); text-align: center; }
-      .sankalpa-dialog .place-dialog-head { text-align: left; }
+      .sankalpa-dialog .place-dialog-head { text-align: center; }
+      .sankalpa-dialog .place-dialog-head h2 { flex: 1; text-align: center; }
       .sankalpa-lines {
         font-family: "Noto Serif Telugu", "Noto Serif Kannada", Georgia, serif;
         font-size: clamp(20.7px, 5.75vw, 24.2px); line-height: 1.9; margin: 6px 0 4px;
@@ -585,7 +586,7 @@
         <p id="methodP4"></p>
       </section>
 
-      <footer class="build-footer" id="buildFooter">Build 2026.12.20-18 · Sandhya Kaala</footer>
+      <footer class="build-footer" id="buildFooter">Build 2026.12.20-19 · Sandhya Kaala</footer>
     </main>
 
 
@@ -718,7 +719,7 @@
         </div>
 
         <p class="tz-note" id="tzNote">All times are shown in the selected place's time zone.</p>
-        <p class="build-note" id="buildNote">Build 2026.12.20-18 · offline place list built into the app (108,311 places)</p>
+        <p class="build-note" id="buildNote">Build 2026.12.20-19 · offline place list built into the app (108,311 places)</p>
       </div>
     </div>
 
@@ -112013,7 +112014,7 @@ dPFDeaFQgEXU
             findingName: "Finding the place name…",
             nameNotFound: "No place name was found for these coordinates.",
             searchCredit: "Place data: GeoNames (CC BY 4.0) and © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-18 · offline place list built into the app (108,311 places)",
+            buildNote: "Build 2026.12.20-19 · offline place list built into the app (108,311 places)",
             langName: "English",
             chooseLanguage: "Choose language",
             changeLanguage: "Change language",
@@ -112129,7 +112130,7 @@ dPFDeaFQgEXU
             findingName: "ಸ್ಥಳದ ಹೆಸರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಿದ್ದೇನೆ…",
             nameNotFound: "ಈ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಕ್ಕೆ ಸ್ಥಳದ ಹೆಸರು ಸಿಗಲಿಲ್ಲ.",
             searchCredit: "ಸ್ಥಳ ಮಾಹಿತಿ: GeoNames (CC BY 4.0) ಮತ್ತು © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-18 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
+            buildNote: "Build 2026.12.20-19 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
             langName: "ಕನ್ನಡ",
             chooseLanguage: "ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
             changeLanguage: "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
@@ -112245,7 +112246,7 @@ dPFDeaFQgEXU
             findingName: "స్థలం పేరు కనుగొంటున్నాను…",
             nameNotFound: "ఈ అక్షాంశ-రేఖాంశాలకు స్థలం పేరు దొరకలేదు.",
             searchCredit: "స్థల సమాచారం: GeoNames (CC BY 4.0) మరియు © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-18 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
+            buildNote: "Build 2026.12.20-19 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
             langName: "తెలుగు",
             chooseLanguage: "భాషను ఎంచుకోండి",
             changeLanguage: "భాష మార్చండి",
@@ -114030,9 +114031,12 @@ dPFDeaFQgEXU
         /* ---- Sankalpa (like e-Jataka Daily Sankalpam) ----
            Tithi, nakshatra and karana are those prevailing at the
            present moment for the selected place; samvatsara, ayana,
-           ritu, masa and paksha follow the day. Lahiri ayanamsa and
+           ritu, masa and paksha follow the day. Vara is sunrise-based
+           (Vedic day): before sunrise at the selected place it is
+           still the previous day's vara. Lahiri ayanamsa and
            the same low-precision Sun/Moon algorithms as the Panchanga
-           Space. Yoga follows e-Jataka's displayed value. */
+           Space. Yoga is the standard current yoga from the
+           sidereal Sun+Moon sum divided by 13°20'. */
         var SK = {
           samvatsara: {
             en: ["Prabhava","Vibhava","Shukla","Pramoduta","Prajotpatti","Angirasa","Shrimukha","Bhava","Yuva","Dhata","Ishvara","Bahudhanya","Pramathi","Vikrama","Vrisha","Chitrabhanu","Svabhanu","Tarana","Parthiva","Vyaya","Sarvajit","Sarvadhari","Virodhi","Vikriti","Khara","Nandana","Vijaya","Jaya","Manmatha","Durmukhi","Hevilambi","Vilambi","Vikari","Sharvari","Plava","Shubhakrit","Shobhakrit","Krodhi","Vishvavasu","Parabhava","Plavanga","Kilaka","Saumya","Sadharana","Virodhikrit","Paridhavi","Pramadicha","Ananda","Rakshasa","Nala","Pingala","Kalayukti","Siddharthi","Raudri","Durmati","Dundubhi","Rudhirodgari","Raktakshi","Krodhana","Akshaya"],
@@ -114150,10 +114154,8 @@ dPFDeaFQgEXU
           var el = norm360(sm.moon - sm.sun);
           var tithiIdx = Math.floor(el / 12), karanaIdx = Math.floor(el / 6);
           var nakIdx = Math.floor(moonSid / (360 / 27));
-          // e-Jataka displays the yoga one step before the value from
-          // the Sun+Moon sum at this moment (verified 20/21 Dec 2026:
-          // Parigha / Shiva); match e-Jataka so both apps agree.
-          var yogaIdx = (Math.floor(norm360(sunSid + moonSid) / (360 / 27)) + 26) % 27;
+          // Standard current yoga: sidereal Sun+Moon sum / 13°20'.
+          var yogaIdx = Math.floor(norm360(sunSid + moonSid) / (360 / 27)) % 27;
           var masaIdx = 0, samvYear = ymd.y;
           var nm = skPrevNewMoon(nowMs);
           if (nm != null) {
@@ -114163,8 +114165,12 @@ dPFDeaFQgEXU
             samvYear = approx.getUTCFullYear();
             if (masaIdx === 0 && tzDateOf(new Date(nm)).y === ymd.y) samvYear = ymd.y;
           }
+          // Vara begins at sunrise at the selected place, not at
+          // midnight: before today's sunrise, vara is yesterday's.
+          var varaYmd = nowMs < sunTimes(ymd.y, ymd.m, ymd.d).sunrise
+            ? addDays(ymd, -1) : ymd;
           return {
-            ymd: ymd, weekday: weekdayOf(ymd),
+            ymd: ymd, weekday: weekdayOf(varaYmd),
             samvIdx: ((samvYear - 1987) % 60 + 60) % 60,
             ayanaIdx: (sm.sun >= 270 || sm.sun < 90) ? 0 : 1,
             rituIdx: Math.floor(masaIdx / 2), masaIdx: masaIdx,
