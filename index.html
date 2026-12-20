@@ -123,6 +123,9 @@
       .alerts-msg.is-error { color: var(--accent); font-weight: 600; }
       .alerts-diag { margin: -6px 0 14px; font-size: 12.5px; color: var(--muted, #6b7280); }
       .alerts-diag[hidden] { display: none; }
+      .calendar-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+      .calendar-section h3 { margin: 0 0 8px; font-size: 17px; }
+      .calendar-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
 
       /* ---------- language popup ---------- */
       .lang-options { display: flex; flex-direction: column; gap: 10px; }
@@ -551,7 +554,7 @@
         <p id="methodP4"></p>
       </section>
 
-      <footer class="build-footer" id="buildFooter">Build 2026.12.20-14 · Sandhya Kaala</footer>
+      <footer class="build-footer" id="buildFooter">Build 2026.12.20-15 · Sandhya Kaala</footer>
     </main>
 
 
@@ -595,6 +598,15 @@
           <button type="button" class="btn" id="alertsDisable" hidden>Disable alerts</button>
         </div>
         <p class="alerts-msg" id="alertsMsg" role="status" aria-live="polite" hidden></p>
+        <div class="calendar-section">
+          <h3 id="calendarTitle">Calendar alerts</h3>
+          <p class="alerts-desc" id="calendarDesc"></p>
+          <div class="alerts-actions">
+            <a class="btn calendar-btn" id="calendarApple" href="#">Apple Calendar</a>
+            <button type="button" class="btn" id="calendarGoogle">Copy Google Calendar link</button>
+          </div>
+          <p class="alerts-msg" id="calendarMsg" role="status" aria-live="polite" hidden></p>
+        </div>
       </div>
     </div>
 
@@ -659,7 +671,7 @@
         </div>
 
         <p class="tz-note" id="tzNote">All times are shown in the selected place's time zone.</p>
-        <p class="build-note" id="buildNote">Build 2026.12.20-14 · offline place list built into the app (108,311 places)</p>
+        <p class="build-note" id="buildNote">Build 2026.12.20-15 · offline place list built into the app (108,311 places)</p>
       </div>
     </div>
 
@@ -111954,7 +111966,7 @@ dPFDeaFQgEXU
             findingName: "Finding the place name…",
             nameNotFound: "No place name was found for these coordinates.",
             searchCredit: "Place data: GeoNames (CC BY 4.0) and © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-14 · offline place list built into the app (108,311 places)",
+            buildNote: "Build 2026.12.20-15 · offline place list built into the app (108,311 places)",
             langName: "English",
             chooseLanguage: "Choose language",
             changeLanguage: "Change language",
@@ -112069,7 +112081,7 @@ dPFDeaFQgEXU
             findingName: "ಸ್ಥಳದ ಹೆಸರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಿದ್ದೇನೆ…",
             nameNotFound: "ಈ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಕ್ಕೆ ಸ್ಥಳದ ಹೆಸರು ಸಿಗಲಿಲ್ಲ.",
             searchCredit: "ಸ್ಥಳ ಮಾಹಿತಿ: GeoNames (CC BY 4.0) ಮತ್ತು © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-14 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
+            buildNote: "Build 2026.12.20-15 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
             langName: "ಕನ್ನಡ",
             chooseLanguage: "ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
             changeLanguage: "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
@@ -112184,7 +112196,7 @@ dPFDeaFQgEXU
             findingName: "స్థలం పేరు కనుగొంటున్నాను…",
             nameNotFound: "ఈ అక్షాంశ-రేఖాంశాలకు స్థలం పేరు దొరకలేదు.",
             searchCredit: "స్థల సమాచారం: GeoNames (CC BY 4.0) మరియు © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-14 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
+            buildNote: "Build 2026.12.20-15 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
             langName: "తెలుగు",
             chooseLanguage: "భాషను ఎంచుకోండి",
             changeLanguage: "భాష మార్చండి",
@@ -113985,6 +113997,7 @@ dPFDeaFQgEXU
           unsupported: "Alerts are not supported here. On iPhone, add Sandhya Kaala to the Home Screen first (iOS 16.4 or later), then open it from there.",
           denied: "Notification permission was not given. Please allow notifications for Sandhya Kaala in your device settings, then try again.",
           failed: "Something went wrong. Please check your internet connection and try again.",
+          calTitle: "Calendar alerts", calDesc: "Alternate: subscribe in Apple or Google Calendar. Alerts 10 minutes before each Sandhya, for the selected place. For Google: copy the link, then Google Calendar Settings \u2192 Add calendar \u2192 From URL.", calApple: "Subscribe in Apple Calendar", calGoogle: "Copy Google Calendar link", calCopied: "Link copied. Paste it in Google Calendar Settings \u2192 Add calendar \u2192 From URL.",
           diag: "Check: Home Screen app {standalone} · Service worker {sw} · Push {push} · Notifications {notif}", yes: "yes", no: "no"
         },
         kn: {
@@ -113999,6 +114012,7 @@ dPFDeaFQgEXU
           unsupported: "ಇಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳು ಬೆಂಬಲಿತವಲ್ಲ. iPhoneನಲ್ಲಿ ಮೊದಲು Sandhya Kaalaವನ್ನು Home Screenಗೆ ಸೇರಿಸಿ (iOS 16.4 ಅಥವಾ ನಂತರ), ನಂತರ ಅಲ್ಲಿಂದ ತೆರೆಯಿರಿ.",
           denied: "ಸೂಚನೆ ಅನುಮತಿ ನೀಡಲಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ Sandhya Kaalaಗೆ ಸೂಚನೆಗಳನ್ನು ಅನುಮತಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
           failed: "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+          calTitle: "ಕ್ಯಾಲೆಂಡರ್ ಎಚ್ಚರಿಕೆಗಳು", calDesc: "ಪರ್ಯಾಯ: Apple ಅಥವಾ Google Calendarನಲ್ಲಿ subscribe ಮಾಡಿ. ಆಯ್ಕೆಮಾಡಿದ ಸ್ಥಳಕ್ಕೆ ಪ್ರತಿ ಸಂಧ್ಯೆಯ 10 ನಿಮಿಷಗಳ ಮೊದಲು ಎಚ್ಚರಿಕೆ. Googleಗಾಗಿ: link copy ಮಾಡಿ, Google Calendar Settings \u2192 Add calendar \u2192 From URLನಲ್ಲಿ paste ಮಾಡಿ.", calApple: "Apple Calendarನಲ್ಲಿ Subscribe ಮಾಡಿ", calGoogle: "Google Calendar link copy ಮಾಡಿ", calCopied: "Link copy ಆಗಿದೆ. Google Calendar Settings \u2192 Add calendar \u2192 From URLನಲ್ಲಿ paste ಮಾಡಿ.",
           diag: "ಪರಿಶೀಲನೆ: Home Screen app {standalone} · Service worker {sw} · Push {push} · ಸೂಚನೆಗಳು {notif}", yes: "ಹೌದು", no: "ಇಲ್ಲ"
         },
         te: {
@@ -114013,7 +114027,7 @@ dPFDeaFQgEXU
           unsupported: "ఇక్కడ హెచ్చరికలు మద్దతు లేదు. iPhoneలో ముందు Sandhya Kaalaను Home Screenకు చేర్చండి (iOS 16.4 లేదా తరువాత), తరువాత అక్కడి నుంచి తెరవండి.",
           denied: "నోటిఫికేషన్ అనుమతి ఇవ్వలేదు. దయచేసి మీ పరికరం సెట్టింగులలో Sandhya Kaalaకు నోటిఫికేషన్లు అనుమతించి, మళ్లీ ప్రయత్నించండి.",
           failed: "ఏదో తప్పు జరిగింది. దయచేసి మీ ఇంటర్నెట్ కనెక్షన్‌ను పరిశీలించి మళ్లీ ప్రయత్నించండి.",
-          diag: "పరిశీలన: Home Screen app {standalone} · Service worker {sw} · Push {push} · Notifications {notif}", yes: "అవును", no: "కాదు"
+          calTitle: "క్యాలెండర్ హెచ్చరికలు", calDesc: "ప్రత్యామ్నాయం: Apple లేదా Google Calendarలో subscribe చేయండి. ఎంచుకున్న ప్రదేశానికి ప్రతి సంధ్యకు 10 నిమిషాల ముందు హెచ్చరిక.", calApple: "Apple Calendarలో Subscribe చేయండి", calGoogle: "Google Calendar link copy చేయండి", calCopied: "Link copy అయింది. Google Calendar Settings లో Add calendar, From URL లో paste చేయండి.", diag: "పరిశీలన: Home Screen app {standalone} · Service worker {sw} · Push {push} · Notifications {notif}", yes: "అవును", no: "కాదు"
         }
       };
       function $(id) { return document.getElementById(id); }
@@ -114111,7 +114125,22 @@ dPFDeaFQgEXU
         $("alertsEnable").textContent = s.enable;
         $("alertsDisable").textContent = s.disable;
         $("alertsTest").textContent = s.test;
+        $("calendarTitle").textContent = s.calTitle;
+        $("calendarDesc").textContent = s.calDesc;
+        $("calendarApple").textContent = s.calApple;
+        $("calendarGoogle").textContent = s.calGoogle;
+        updateCalendarLinks();
         lastLang = lang();
+      }
+      function calendarUrl(scheme) {
+        var p = placeInfo();
+        var q = "?lat=" + encodeURIComponent(p.latitude) + "&lon=" + encodeURIComponent(p.longitude) +
+          "&tz=" + encodeURIComponent(p.timezone) + "&lang=" + encodeURIComponent(p.language) +
+          "&place=" + encodeURIComponent(p.place_name || "");
+        return scheme + "://sandhya-alerts.vaiswanara.workers.dev/calendar.ics" + q;
+      }
+      function updateCalendarLinks() {
+        $("calendarApple").href = calendarUrl("webcal");
       }
       function renderState() {
         var s = L();
@@ -114249,6 +114278,13 @@ dPFDeaFQgEXU
       $("alertsEnable").addEventListener("click", enable);
       $("alertsDisable").addEventListener("click", disable);
       $("alertsTest").addEventListener("click", test);
+      $("calendarGoogle").addEventListener("click", function () {
+        var url = calendarUrl("https"), msg = $("calendarMsg");
+        function done() { msg.textContent = L().calCopied; msg.hidden = false; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt(L().calGoogle, url); });
+        } else { window.prompt(L().calGoogle, url); }
+      });
       document.addEventListener("keydown", function (event) {
         if (modalOpen && event.key === "Escape") { event.preventDefault(); closeModal(); }
       });
