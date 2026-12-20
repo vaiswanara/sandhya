@@ -1,5 +1,5 @@
 Sandhya Kaala - Standalone PWA
-Build 2026.12.20-6
+Build 2026.12.20-7
 
 Files:
 - index.html
