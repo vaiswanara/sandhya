@@ -4,7 +4,7 @@
 
 - **Live app:** https://kaala.pages.dev
 - **Repository:** https://github.com/vaiswanara/sandhya
-- **Current build:** 2026.12.20-15
+- **Current build:** 2026.12.20-17
 - **Languages:** English (default) · ಕನ್ನಡ · తెలుగు
 
 Sandhya Kaala (ಸಂಧ್ಯಾ ಕಾಲ / సంధ్యా కాలం) is a free, simple Progressive Web App (PWA) that shows the three daily Sandhya windows for any place in the world, counts down to the next phase, and can alert you **10 minutes before** each Sandhya begins — by app push notification and/or by calendar subscription (Apple Calendar / Google Calendar).
@@ -49,7 +49,8 @@ For the selected place, Sandhya Kaala shows:
 - For the current/next Sandhya: **Alert Time \***, **Sandhya Starts**, **Sunrise / Solar noon / Sunset**, and **Sandhya Ends**.
   - \* Alert time is **10 minutes before** the Sandhya begins.
 - Date in `DD-MMM-YYYY` format with the current time beside it, and the place's time zone (for example `Asia/Kolkata (IST)`) in the top-right corner of the Sandhya card.
-- A clean, uncluttered page: logo and title in one row, a bell icon for alerts at the top right, and Location / Language buttons below.
+- A clean, uncluttered page: logo and title in one row, a bell icon for alerts at the top right, and Location / Language buttons below. Tapping the logo does a hard refresh (alerts, place and language are kept).
+- A **Sankalpa** button opening the day's Sankalpam for Sandhyavandana, as in e-Jataka: samvatsara, ayana, ritu, masa, paksha, tithi, vara, nakshatra, yoga and karana for the selected place, in the app language, with the variable names highlighted and a **Copy** button. Tithi, nakshatra and karana are those prevailing at the present moment; the calculation uses the Lahiri ayanamsa.
 
 ### Languages
 
@@ -103,7 +104,8 @@ The same method is used in the notification Worker, so the app display and the a
    - or enter latitude/longitude manually.
 3. **Language** — tap the language button and choose English / ಕನ್ನಡ / తెలుగు.
 4. Read the countdown and the three Sandhya windows. Scroll down for tomorrow's times and the calculation note.
-5. **Alerts** — tap the bell icon at the top right (see [Alerts](#alerts)).
+5. **Sankalpa** — tap the Sankalpa button below Location / Language to see (and copy) the Sankalpam for the selected place and language.
+6. **Alerts** — tap the bell icon at the top right (see [Alerts](#alerts)).
 
 Your place and language choices are remembered on your device.
 
@@ -299,9 +301,7 @@ The `last_*_date` columns record the local date an alert was last sent for each 
 | `manifest.webmanifest` | PWA manifest (name, icons, display, colours) |
 | `sw.js` | Service worker: offline cache, push notification display, notification click |
 | `icon.svg` | App icon (new golden Sandhya icon, embedded image) |
-| `icon-180.png`, `icon-192.png`, `icon-512.png` | PNG icons (Apple touch icon / fallbacks) |
 | `README.md` | This file |
-| `README.txt` | Short deploy/install notes |
 
 The alerts Worker (`worker.js`) and its helper snippets are maintained with the project source; the deployed Worker is `sandhya-alerts` on Cloudflare.
 
@@ -338,6 +338,8 @@ All builds below are from **20 December 2026**, the day the app was created, ref
 | 2026.12.20-13 | Alert time changed from 5 to **10 minutes** before; timezone in card top-right |
 | 2026.12.20-14 | **Madhyahnikam alerts** added — all three Sandhyas now alert |
 | 2026.12.20-15 | **Calendar subscription** for Apple Calendar and Google Calendar |
+| 2026.12.20-16 | Logo tap = hard refresh (alerts/place/language kept); detailed README.md |
+| 2026.12.20-17 | **Sankalpa** button and popup (trilingual, highlighted names, Copy), like e-Jataka Daily Sankalpam; old icon PNGs and README.txt removed |
 
 Earlier the same day, the app began as a Muse Space (“Sandhyavandana”), gained the phased countdown and Madhyahnikam display, trilingual tabs, the name **Sandhya Kaala** with English default, place picker, OpenStreetMap search/map, a clean popup UI, and an offline place list — then became a standalone installable PWA at kaala.pages.dev.
 

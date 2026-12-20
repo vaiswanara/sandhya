@@ -132,6 +132,27 @@
       .calendar-section h3 { margin: 0 0 8px; font-size: 17px; }
       .calendar-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
 
+      /* ---------- sankalpa ---------- */
+      .sankalpa-button {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; margin: -6px 0 16px;
+      }
+      .sankalpa-dialog { width: min(440px, 100%); text-align: center; }
+      .sankalpa-dialog .place-dialog-head { text-align: left; }
+      .sankalpa-lines {
+        font-family: "Noto Serif Telugu", "Noto Serif Kannada", Georgia, serif;
+        font-size: clamp(18px, 5vw, 21px); line-height: 1.9; margin: 6px 0 4px;
+      }
+      .sankalpa-lines .sk-var { color: var(--accent); font-weight: 700; }
+      .sankalpa-closing { color: var(--muted); font-style: italic; margin-top: 10px; font-size: .92em; }
+      .sankalpa-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+        color: var(--muted); font-size: 13.5px; text-align: left;
+      }
+      .sankalpa-copy-msg { margin: 10px 0 0; font-size: 14px; color: var(--accent); font-weight: 600; }
+      .sankalpa-copy-msg[hidden] { display: none; }
+
       /* ---------- language popup ---------- */
       .lang-options { display: flex; flex-direction: column; gap: 10px; }
       .lang-option {
@@ -408,7 +429,7 @@
 
       /* ---------- widget ---------- */
       .widget { display: none; }
-      html[data-hatch-view="widget"] .place-modal, html[data-hatch-view="widget"] .lang-modal { display: none !important; }
+      html[data-hatch-view="widget"] .place-modal, html[data-hatch-view="widget"] .lang-modal, html[data-hatch-view="widget"] .sankalpa-modal { display: none !important; }
       html[data-hatch-view="widget"] .app { display: none; }
       html[data-hatch-view="widget"] body { padding-bottom: 0; color: #111111; }
       html[data-hatch-view="widget"] .widget {
@@ -489,6 +510,9 @@
           <svg class="control-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
       </div>
+      <button type="button" class="control-button sankalpa-button" id="sankalpaButton" aria-haspopup="dialog" aria-controls="sankalpaModal">
+        <span id="sankalpaButtonText">Sankalpa</span>
+      </button>
 
       <p class="date-line">
         <strong id="todayLine">—</strong>
@@ -559,9 +583,25 @@
         <p id="methodP4"></p>
       </section>
 
-      <footer class="build-footer" id="buildFooter">Build 2026.12.20-16 · Sandhya Kaala</footer>
+      <footer class="build-footer" id="buildFooter">Build 2026.12.20-17 · Sandhya Kaala</footer>
     </main>
 
+
+    <div class="place-modal sankalpa-modal" id="sankalpaModal" hidden>
+      <div class="place-backdrop" id="sankalpaBackdrop"></div>
+      <div class="place-dialog sankalpa-dialog" role="dialog" aria-modal="true" aria-labelledby="sankalpaModalTitle" id="sankalpaDialog">
+        <div class="place-dialog-head">
+          <h2 id="sankalpaModalTitle">Sankalpa</h2>
+          <button type="button" class="modal-close" id="sankalpaClose" aria-label="Close">&times;</button>
+        </div>
+        <div class="sankalpa-lines" id="sankalpaLines"></div>
+        <div class="sankalpa-foot">
+          <span id="sankalpaDate"></span>
+          <button type="button" class="btn" id="sankalpaCopy">Copy</button>
+        </div>
+        <p class="sankalpa-copy-msg" id="sankalpaCopyMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
 
     <div class="place-modal lang-modal" id="langModal" hidden>
       <div class="place-backdrop" id="langBackdrop"></div>
@@ -676,7 +716,7 @@
         </div>
 
         <p class="tz-note" id="tzNote">All times are shown in the selected place's time zone.</p>
-        <p class="build-note" id="buildNote">Build 2026.12.20-16 · offline place list built into the app (108,311 places)</p>
+        <p class="build-note" id="buildNote">Build 2026.12.20-17 · offline place list built into the app (108,311 places)</p>
       </div>
     </div>
 
@@ -111971,7 +112011,7 @@ dPFDeaFQgEXU
             findingName: "Finding the place name…",
             nameNotFound: "No place name was found for these coordinates.",
             searchCredit: "Place data: GeoNames (CC BY 4.0) and © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-16 · offline place list built into the app (108,311 places)",
+            buildNote: "Build 2026.12.20-17 · offline place list built into the app (108,311 places)",
             langName: "English",
             chooseLanguage: "Choose language",
             changeLanguage: "Change language",
@@ -112045,7 +112085,8 @@ dPFDeaFQgEXU
             },
             widgetEnd: "Ends",
             widgetStart: "Starts",
-            widgetAlertArrived: "Alert has arrived"
+            widgetAlertArrived: "Alert has arrived",
+            sankalpa: "Sankalpa", sankalpaCopy: "Copy", sankalpaCopied: "Copied \u2713", sankalpaCopyFailed: "Copy did not work here. Please select the text manually."
           },
           kn: {
             htmlLang: "kn",
@@ -112086,7 +112127,7 @@ dPFDeaFQgEXU
             findingName: "ಸ್ಥಳದ ಹೆಸರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಿದ್ದೇನೆ…",
             nameNotFound: "ಈ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಕ್ಕೆ ಸ್ಥಳದ ಹೆಸರು ಸಿಗಲಿಲ್ಲ.",
             searchCredit: "ಸ್ಥಳ ಮಾಹಿತಿ: GeoNames (CC BY 4.0) ಮತ್ತು © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-16 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
+            buildNote: "Build 2026.12.20-17 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
             langName: "ಕನ್ನಡ",
             chooseLanguage: "ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
             changeLanguage: "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
@@ -112160,7 +112201,8 @@ dPFDeaFQgEXU
             },
             widgetEnd: "ಮುಕ್ತಾಯ",
             widgetStart: "ಪ್ರಾರಂಭ",
-            widgetAlertArrived: "ಎಚ್ಚರಿಕೆ ಬಂದಿದೆ"
+            widgetAlertArrived: "ಎಚ್ಚರಿಕೆ ಬಂದಿದೆ",
+            sankalpa: "ಸಂಕಲ್ಪ", sankalpaCopy: "ನಕಲಿಸಿ", sankalpaCopied: "ನಕಲಾಗಿದೆ \u2713", sankalpaCopyFailed: "ಇಲ್ಲಿ ನಕಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಪಠ್ಯವನ್ನು ನೀವೇ ಆರಿಸಿ."
           },
           te: {
             htmlLang: "te",
@@ -112201,7 +112243,7 @@ dPFDeaFQgEXU
             findingName: "స్థలం పేరు కనుగొంటున్నాను…",
             nameNotFound: "ఈ అక్షాంశ-రేఖాంశాలకు స్థలం పేరు దొరకలేదు.",
             searchCredit: "స్థల సమాచారం: GeoNames (CC BY 4.0) మరియు © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-16 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
+            buildNote: "Build 2026.12.20-17 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
             langName: "తెలుగు",
             chooseLanguage: "భాషను ఎంచుకోండి",
             changeLanguage: "భాష మార్చండి",
@@ -112275,7 +112317,8 @@ dPFDeaFQgEXU
             },
             widgetEnd: "ముగింపు",
             widgetStart: "ప్రారంభం",
-            widgetAlertArrived: "హెచ్చరిక వచ్చింది"
+            widgetAlertArrived: "హెచ్చరిక వచ్చింది",
+            sankalpa: "సంకల్పం", sankalpaCopy: "కాపీ చేయండి", sankalpaCopied: "కాపీ అయింది \u2713", sankalpaCopyFailed: "ఇక్కడ కాపీ కాలేదు. దయచేసి పాఠ్యాన్ని మీరే ఎంచుకోండి."
           }
         };
 
@@ -113125,6 +113168,12 @@ dPFDeaFQgEXU
           $("methodP3").textContent = s.method[2];
           $("methodP4").textContent = s.placeWord + ": " + placeName() + " · " + s.tzWord + ": " + tzFullLabel();
           $("widgetSection").setAttribute("aria-label", s.widgetLabel);
+          $("sankalpaButtonText").textContent = s.sankalpa;
+          $("sankalpaButton").setAttribute("aria-label", s.sankalpa);
+          $("sankalpaModalTitle").textContent = s.sankalpa;
+          $("sankalpaClose").setAttribute("aria-label", s.close);
+          $("sankalpaCopy").textContent = s.sankalpaCopy;
+          if (sankalpaModalOpen) renderSankalpa();
         }
 
         var lastPhaseKey = "";
@@ -113974,6 +114023,246 @@ dPFDeaFQgEXU
               });
           }
         })();
+
+
+        /* ---- Sankalpa (like e-Jataka Daily Sankalpam) ----
+           Tithi, nakshatra and karana are those prevailing at the
+           present moment for the selected place; samvatsara, ayana,
+           ritu, masa and paksha follow the day. Lahiri ayanamsa and
+           the same low-precision Sun/Moon algorithms as the Panchanga
+           Space. Yoga follows e-Jataka's displayed value. */
+        var SK = {
+          samvatsara: {
+            en: ["Prabhava","Vibhava","Shukla","Pramoduta","Prajotpatti","Angirasa","Shrimukha","Bhava","Yuva","Dhata","Ishvara","Bahudhanya","Pramathi","Vikrama","Vrisha","Chitrabhanu","Svabhanu","Tarana","Parthiva","Vyaya","Sarvajit","Sarvadhari","Virodhi","Vikriti","Khara","Nandana","Vijaya","Jaya","Manmatha","Durmukhi","Hevilambi","Vilambi","Vikari","Sharvari","Plava","Shubhakrit","Shobhakrit","Krodhi","Vishvavasu","Parabhava","Plavanga","Kilaka","Saumya","Sadharana","Virodhikrit","Paridhavi","Pramadicha","Ananda","Rakshasa","Nala","Pingala","Kalayukti","Siddharthi","Raudri","Durmati","Dundubhi","Rudhirodgari","Raktakshi","Krodhana","Akshaya"],
+            kn: ["ಪ್ರಭವ","ವಿಭವ","ಶುಕ್ಲ","ಪ್ರಮೋದೂತ","ಪ್ರಜೋತ್ಪತ್ತಿ","ಆಂಗೀರಸ","ಶ್ರೀಮುಖ","ಭಾವ","ಯುವ","ಧಾತ","ಈಶ್ವರ","ಬಹುಧಾನ್ಯ","ಪ್ರಮಾಥಿ","ವಿಕ್ರಮ","ವೃಷ","ಚಿತ್ರಭಾನು","ಸ್ವಭಾನು","ತಾರಣ","ಪಾರ್ಥಿವ","ವ್ಯಯ","ಸರ್ವಜಿತು","ಸರ್ವಧಾರಿ","ವಿರೋಧಿ","ವಿಕೃತಿ","ಖರ","ನಂದನ","ವಿಜಯ","ಜಯ","ಮನ್ಮಥ","ದುರ್ಮುಖಿ","ಹೇವಿಳಂಬಿ","ವಿಳಂಬಿ","ವಿಕಾರಿ","ಶಾರ್ವರಿ","ಪ್ಲವ","ಶುಭಕೃತು","ಶೋಭಕೃತು","ಕ್ರೋಧಿ","ವಿಶ್ವಾವಸು","ಪರಾಭವ","ಪ್ಲವಂಗ","ಕೀಲಕ","ಸೌಮ್ಯ","ಸಾಧಾರಣ","ವಿರೋಧಿಕೃತು","ಪರೀಧಾವಿ","ಪ್ರಮಾದೀಚ","ಆನಂದ","ರಾಕ್ಷಸ","ನಳ","ಪಿಂಗಳ","ಕಾಳಯುಕ್ತಿ","ಸಿದ್ಧಾರ್ಥಿ","ರೌದ್ರಿ","ದುರ್ಮತಿ","ದುಂದುಭಿ","ರುಧಿರೋದ್ಗಾರಿ","ರಕ್ತಾಕ್ಷಿ","ಕ್ರೋಧನ","ಅಕ್ಷಯ"],
+            te: ["ప్రభవ","విభవ","శుక్ల","ప్రమోదూత","ప్రజోత్పత్తి","ఆంగీరస","శ్రీముఖ","భావ","యువ","ధాత","ఈశ్వర","బహుధాన్య","ప్రమాథి","విక్రమ","వృష","చిత్రభాను","స్వభాను","తారణ","పార్థివ","వ్యయ","సర్వజిత్తు","సర్వధారి","విరోధి","వికృతి","ఖర","నందన","విజయ","జయ","మన్మథ","దుర్ముఖి","హేవిళంబి","విళంబి","వికారి","శార్వరి","ప్లవ","శుభకృతు","శోభకృతు","క్రోధి","విశ్వావసు","పరాభవ","ప్లవంగ","కీలక","సౌమ్య","సాధారణ","విరోధికృతు","పరీధావి","ప్రమాదీచ","ఆనంద","రాక్షస","నళ","పింగళ","కాళయుక్తి","సిద్ధార్థి","రౌద్రి","దుర్మతి","దుందుభి","రుధిరోద్గారి","రక్తాక్షి","క్రోధన","అక్షయ"]
+          },
+          ayana: { en: ["Uttara","Dakshina"], kn: ["ಉತ್ತರ","ದಕ್ಷಿಣ"], te: ["ఉత్తర","దక్షిణ"] },
+          ritu: {
+            en: ["Vasanta","Grishma","Varsha","Sharad","Hemanta","Shishira"],
+            kn: ["ವಸಂತ","ಗ್ರೀಷ್ಮ","ವರ್ಷ","ಶರದ್","ಹೇಮಂತ","ಶಿಶಿರ"],
+            te: ["వసంత","గ్రీష్మ","వర్ష","శరద్","హేమంత","శిశిర"]
+          },
+          masa: {
+            en: ["Chaitra","Vaishakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashwayuja","Kartika","Margashira","Pushya","Magha","Phalguna"],
+            kn: ["ಚೈತ್ರ","ವೈಶಾಖ","ಜ್ಯೇಷ್ಠ","ಆಷಾಢ","ಶ್ರಾವಣ","ಭಾದ್ರಪದ","ಆಶ್ವಯುಜ","ಕಾರ್ತೀಕ","ಮಾರ್ಗಶಿರ","ಪುಷ್ಯ","ಮಾಘ","ಫಾಲ್ಗುಣ"],
+            te: ["చైత్ర","వైశాఖ","జ్యేష్ఠ","ఆషాఢ","శ్రావణ","భాద్రపద","ఆశ్వయుజ","కార్తీక","మార్గశిర","పుష్య","మాఘ","ఫాల్గుణ"]
+          },
+          paksha: { en: ["Shukla","Krishna"], kn: ["ಶುಕ್ಲ","ಕೃಷ್ಣ"], te: ["శుక్ల","కృష్ణ"] },
+          tithi: {
+            en: ["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima","Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Amavasya"],
+            kn: ["ಪ್ರತಿಪದಾ","ದ್ವಿತೀಯಾ","ತೃತೀಯಾ","ಚತುರ್ಥೀ","ಪಂಚಮೀ","ಷಷ್ಠೀ","ಸಪ್ತಮೀ","ಅಷ್ಟಮೀ","ನವಮೀ","ದಶಮೀ","ಏಕಾದಶೀ","ದ್ವಾದಶೀ","ತ್ರಯೋದಶೀ","ಚತುರ್ದಶೀ","ಪೌರ್ಣಮೀ","ಪ್ರತಿಪದಾ","ದ್ವಿತೀಯಾ","ತೃತೀಯಾ","ಚತುರ್ಥೀ","ಪಂಚಮೀ","ಷಷ್ಠೀ","ಸಪ್ತಮೀ","ಅಷ್ಟಮೀ","ನವಮೀ","ದಶಮೀ","ಏಕಾದಶೀ","ದ್ವಾದಶೀ","ತ್ರಯೋದಶೀ","ಚತುರ್ದಶೀ","ಅಮಾವಾಸ್ಯಾ"],
+            te: ["ప్రతిపదా","ద్వితీయా","తృతీయా","చతుర్థీ","పంచమీ","షష్ఠీ","సప్తమీ","అష్టమీ","నవమీ","దశమీ","ఏకాదశీ","ద్వాదశీ","త్రయోదశీ","చతుర్దశీ","పౌర్ణమీ","ప్రతిపదా","ద్వితీయా","తృతీయా","చతుర్థీ","పంచమీ","షష్ఠీ","సప్తమీ","అష్టమీ","నవమీ","దశమీ","ఏకాదశీ","ద్వాదశీ","త్రయోదశీ","చతుర్దశీ","అమావాస్యా"]
+          },
+          vara: {
+            en: ["Bhanu","Indu","Kuja","Budha","Guru","Shukra","Shani"],
+            kn: ["ಭಾನು","ಇಂದು","ಕುಜ","ಬುಧ","ಗುರು","ಶುಕ್ರ","ಶನಿ"],
+            te: ["భాను","ఇందు","కుజ","బుధ","గురు","శుక్ర","శని"]
+          },
+          nakshatra: {
+            en: ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishtha","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"],
+            kn: ["ಅಶ್ವಿನಿ","ಭರಣಿ","ಕೃತ್ತಿಕೆ","ರೋಹಿಣಿ","ಮೃಗಶಿರ","ಆರ್ದ್ರಾ","ಪುನರ್ವಸು","ಪುಷ್ಯ","ಆಶ್ಲೇಷ","ಮಘಾ","ಪೂರ್ವ ಫಲ್ಗುಣಿ","ಉತ್ತರ ಫಲ್ಗುಣಿ","ಹಸ್ತ","ಚಿತ್ತಾ","ಸ್ವಾತಿ","ವಿಶಾಖಾ","ಅನೂರಾಧಾ","ಜ್ಯೇಷ್ಠಾ","ಮೂಲಾ","ಪೂರ್ವಾಷಾಢ","ಉತ್ತರಾಷಾಢ","ಶ್ರವಣ","ಧನಿಷ್ಠಾ","ಶತಭಿಷಾ","ಪೂರ್ವಾಭಾದ್ರ","ಉತ್ತರಾಭಾದ್ರ","ರೇವತಿ"],
+            te: ["అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆర్ద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష","మఘ","పూర్వ ఫల్గుణి","ఉత్తర ఫల్గుణి","హస్త","చిత్త","స్వాతి","విశాఖ","అనూరాధ","జ్యేష్ఠ","మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"]
+          },
+          yoga: {
+            en: ["Vishkambha","Priti","Ayushman","Saubhagya","Shobhana","Atiganda","Sukarma","Dhriti","Shula","Ganda","Vriddhi","Dhruva","Vyaghata","Harshana","Vajra","Siddhi","Vyatipata","Variyan","Parigha","Shiva","Siddha","Sadhya","Shubha","Shukla","Brahma","Aindra","Vaidhriti"],
+            kn: ["ವಿಷ್ಕಂಭ","ಪ್ರೀತಿ","ಆಯುಷ್ಮಾನ್","ಸೌಭಾಗ್ಯ","ಶೋಭನ","ಅತಿಗಂಡ","ಸುಕರ್ಮ","ಧೃತಿ","ಶೂಲ","ಗಂಡ","ವೃದ್ಧಿ","ಧ್ರುವ","ವ್ಯಾಘಾತ","ಹರ್ಷಣ","ವಜ್ರ","ಸಿದ್ಧಿ","ವ್ಯತೀಪಾತ","ವರೀಯಾನ್","ಪರಿಘ","ಶಿವ","ಸಿದ್ಧ","ಸಾಧ್ಯ","ಶುಭ","ಶುಕ್ಲ","ಬ್ರಹ್ಮ","ಐಂದ್ರ","ವೈಧೃತಿ"],
+            te: ["విష్కంభ","ప్రీతి","ఆయుష్మాన్","సౌభాగ్య","శోభన","అతిగండ","సుకర్మ","ధృతి","శూల","గండ","వృద్ధి","ధ్రువ","వ్యాఘాత","హర్షణ","వజ్ర","సిద్ధి","వ్యతీపాత","వరీయాన్","పరిఘ","శివ","సిద్ధ","సాధ్య","శుభ","శుక్ల","బ్రహ్మ","ఐంద్ర","వైధృతి"]
+          },
+          karanaMove: {
+            en: ["Bava","Balava","Kaulava","Taitila","Gara","Vanija","Vishti"],
+            kn: ["ಬವ","ಬಾಲವ","ಕೌಲವ","ತೈತಿಲ","ಗರಜಿ","ವಣಿಜ","ವಿಷ್ಟಿ"],
+            te: ["బవ","బాలవ","కౌలవ","తైతిల","గరజి","వణిజ","విష్టి"]
+          },
+          karanaFixed: {
+            en: ["Kimstughna","Shakuni","Chatushpada","Naga"],
+            kn: ["ಕಿಂಸ್ತುಘ್ನ","ಶಕುನಿ","ಚತುಷ್ಪಾದ","ನಾಗ"],
+            te: ["కింస్తుఘ్న","శకుని","చతుష్పాద","నాగ"]
+          },
+          words: {
+            en: { sri: "Sri", samvatsare: "Naama Samvatsare", ayane: "Aayane", rutou: "Rutou",
+                  maase: "Maase", pakshe: "Pakshe", tithou: "Tithou", vaasare: "Vaasare",
+                  nakshatra: "Nakshatra Yuktaayaam", yoge: "Yoge", karane: "Karane",
+                  closing: "evam guna visheshana vishishthaayaam shubha tithou" },
+            kn: { sri: "ಶ್ರೀ", samvatsare: "ನಾಮ ಸಂವತ್ಸರೇ", ayane: "ಅಯನೇ", rutou: "ಋತೌ",
+                  maase: "ಮಾಸೇ", pakshe: "ಪಕ್ಷೇ", tithou: "ತಿಥೌ", vaasare: "ವಾಸರೇ",
+                  nakshatra: "ನಕ್ಷತ್ರ ಯುಕ್ತಾಯಾಂ", yoge: "ಯೋಗೇ", karane: "ಕರಣೇ",
+                  closing: "ಏವಂ ಗುಣ ವಿಶೇಷಣ ವಿಶಿಷ್ಟಾಯಾಂ ಶುಭತಿಥೌ" },
+            te: { sri: "శ్రీ", samvatsare: "నామ సంవత్సరే", ayane: "అయనే", rutou: "ఋతౌ",
+                  maase: "మాసే", pakshe: "పక్షే", tithou: "తిథౌ", vaasare: "వాసరే",
+                  nakshatra: "నక్షత్ర యుక్తాయాం", yoge: "యోగే", karane: "కరణే",
+                  closing: "ఏవం గుణ విశేషణ విశిష్టాయాం శుభతిథౌ" }
+          }
+        };
+        function skSunMoon(ms) {
+          var d = ms / 86400000 + 2440587.5 - 2451543.5;
+          var ws = 282.9404 + 4.70935e-5 * d, es = 0.016709 - 1.151e-9 * d;
+          var Ms = norm360(356.0470 + 0.9856002585 * d);
+          var Es = Ms + es * DEG * Math.sin(Ms * RAD) * (1 + es * Math.cos(Ms * RAD));
+          var xv = Math.cos(Es * RAD) - es, yv = Math.sqrt(1 - es * es) * Math.sin(Es * RAD);
+          var sunLon = norm360(Math.atan2(yv, xv) * DEG + ws);
+          var N = 125.1228 - 0.0529538083 * d, inc = 5.1454;
+          var w = 318.0634 + 0.1643573223 * d, a = 60.2666, e = 0.054900;
+          var Mm = norm360(115.3654 + 13.0649929509 * d);
+          var E = Mm + e * DEG * Math.sin(Mm * RAD) * (1 + e * Math.cos(Mm * RAD)), k;
+          for (k = 0; k < 6; k++) E = E - (E - e * DEG * Math.sin(E * RAD) - Mm) / (1 - e * Math.cos(E * RAD));
+          var xm = a * (Math.cos(E * RAD) - e), ym = a * Math.sqrt(1 - e * e) * Math.sin(E * RAD);
+          var v = norm360(Math.atan2(ym, xm) * DEG), r = Math.sqrt(xm * xm + ym * ym);
+          var xh = r * (Math.cos(N * RAD) * Math.cos((v + w) * RAD) - Math.sin(N * RAD) * Math.sin((v + w) * RAD) * Math.cos(inc * RAD));
+          var yh = r * (Math.sin(N * RAD) * Math.cos((v + w) * RAD) + Math.cos(N * RAD) * Math.sin((v + w) * RAD) * Math.cos(inc * RAD));
+          var moonLon = norm360(Math.atan2(yh, xh) * DEG);
+          var Lm = norm360(N + w + Mm), D = norm360(Lm - sunLon), F = norm360(Lm - N);
+          moonLon += -1.274 * Math.sin((Mm - 2 * D) * RAD) + 0.658 * Math.sin(2 * D * RAD)
+            - 0.186 * Math.sin(Ms * RAD) - 0.059 * Math.sin((2 * Mm - 2 * D) * RAD)
+            - 0.057 * Math.sin((Mm - 2 * D + Ms) * RAD) + 0.053 * Math.sin((Mm + 2 * D) * RAD)
+            + 0.046 * Math.sin((2 * D - Ms) * RAD) + 0.041 * Math.sin((Mm - Ms) * RAD)
+            - 0.035 * Math.sin(D * RAD) - 0.031 * Math.sin((Mm + Ms) * RAD)
+            - 0.015 * Math.sin((2 * F - 2 * D) * RAD) + 0.011 * Math.sin((Mm - 4 * D) * RAD);
+          return { sun: sunLon, moon: norm360(moonLon) };
+        }
+        function skAyanamsa(ms) {
+          var jd = ms / 86400000 + 2440587.5;
+          return 23.853 + ((jd - 2451545) / 365.25) * (50.29 / 3600); // Lahiri
+        }
+        function skPrevNewMoon(ms) {
+          function elong(t) { var sm = skSunMoon(t); return norm360(sm.moon - sm.sun); }
+          var step = 6 * 3600000, prevE = elong(ms), i, cur, e;
+          for (i = 0; i < 140; i++) {
+            cur = ms - step * (i + 1); e = elong(cur);
+            if (prevE < 180 && e > 180) {
+              var lo = cur, hi = cur + step, k, mid;
+              for (k = 0; k < 40; k++) {
+                mid = (lo + hi) / 2;
+                if (elong(mid) > 180) lo = mid; else hi = mid;
+              }
+              return (lo + hi) / 2;
+            }
+            prevE = e;
+          }
+          return null;
+        }
+        function sankalpaData(nowMs) {
+          var ymd = tzDateOf(new Date(nowMs));
+          var sm = skSunMoon(nowMs), ayan = skAyanamsa(nowMs);
+          var sunSid = norm360(sm.sun - ayan), moonSid = norm360(sm.moon - ayan);
+          var el = norm360(sm.moon - sm.sun);
+          var tithiIdx = Math.floor(el / 12), karanaIdx = Math.floor(el / 6);
+          var nakIdx = Math.floor(moonSid / (360 / 27));
+          // e-Jataka displays the yoga one step before the value from
+          // the Sun+Moon sum at this moment (verified 20/21 Dec 2026:
+          // Parigha / Shiva); match e-Jataka so both apps agree.
+          var yogaIdx = (Math.floor(norm360(sunSid + moonSid) / (360 / 27)) + 26) % 27;
+          var masaIdx = 0, samvYear = ymd.y;
+          var nm = skPrevNewMoon(nowMs);
+          if (nm != null) {
+            var nmSunSid = norm360(skSunMoon(nm).sun - skAyanamsa(nm));
+            masaIdx = (Math.floor(nmSunSid / 30) + 1) % 12; // amanta masa
+            var approx = new Date(Date.UTC(ymd.y, ymd.m - 1 - masaIdx, 15));
+            samvYear = approx.getUTCFullYear();
+            if (masaIdx === 0 && tzDateOf(new Date(nm)).y === ymd.y) samvYear = ymd.y;
+          }
+          return {
+            ymd: ymd, weekday: weekdayOf(ymd),
+            samvIdx: ((samvYear - 1987) % 60 + 60) % 60,
+            ayanaIdx: (sm.sun >= 270 || sm.sun < 90) ? 0 : 1,
+            rituIdx: Math.floor(masaIdx / 2), masaIdx: masaIdx,
+            pakshaIdx: tithiIdx < 15 ? 0 : 1,
+            tithiIdx: tithiIdx, nakIdx: nakIdx, yogaIdx: yogaIdx, karanaIdx: karanaIdx
+          };
+        }
+        function skKaranaName(h, lg) {
+          if (h === 0) return SK.karanaFixed[lg][0];
+          if (h >= 57) return SK.karanaFixed[lg][h - 56];
+          return SK.karanaMove[lg][(h - 1) % 7];
+        }
+        // Each line: segments [text, highlighted?]; variable names
+        // are highlighted, as in e-Jataka.
+        function sankalpaLines(data, lg) {
+          var w = SK.words[lg];
+          return [
+            [[w.sri + " ", 0], [SK.samvatsara[lg][data.samvIdx], 1], [" " + w.samvatsare + ",", 0]],
+            [[SK.ayana[lg][data.ayanaIdx], 1], [" " + w.ayane + ", ", 0],
+             [SK.ritu[lg][data.rituIdx], 1], [" " + w.rutou + ",", 0]],
+            [[SK.masa[lg][data.masaIdx], 1], [" " + w.maase + ", ", 0],
+             [SK.paksha[lg][data.pakshaIdx], 1], [" " + w.pakshe + ",", 0]],
+            [[SK.tithi[lg][data.tithiIdx], 1], [" " + w.tithou + ", ", 0],
+             [SK.vara[lg][data.weekday], 1], [" " + w.vaasare + ",", 0]],
+            [[SK.nakshatra[lg][data.nakIdx], 1], [" " + w.nakshatra + ",", 0]],
+            [[SK.yoga[lg][data.yogaIdx], 1], [" " + w.yoge + ", ", 0],
+             [skKaranaName(data.karanaIdx, lg), 1], [" " + w.karane + "...", 0]]
+          ];
+        }
+        function skLineText(ln) {
+          return ln.map(function (seg) { return seg[0]; }).join("");
+        }
+        var sankalpaModalOpen = false;
+        var sankalpaPlainText = "";
+        function renderSankalpa() {
+          var data = sankalpaData(Date.now());
+          var lines = sankalpaLines(data, lang);
+          var html = lines.map(function (ln) {
+            return "<div>" + ln.map(function (seg) {
+              return seg[1] ? '<span class="sk-var">' + seg[0] + "</span>" : seg[0];
+            }).join("") + "</div>";
+          }).join("");
+          html += '<div class="sankalpa-closing">' + SK.words[lang].closing + "</div>";
+          $("sankalpaLines").innerHTML = html;
+          $("sankalpaDate").textContent = data.ymd.y + "-" + pad2(data.ymd.m) + "-" + pad2(data.ymd.d) +
+            " · " + placeName();
+          sankalpaPlainText = lines.map(skLineText).join("\n") +
+            "\n" + SK.words[lang].closing;
+        }
+        function openSankalpaModal() {
+          if (sankalpaModalOpen) return;
+          sankalpaModalOpen = true;
+          renderSankalpa();
+          $("sankalpaCopyMsg").hidden = true;
+          $("sankalpaModal").hidden = false;
+          document.body.style.overflow = "hidden";
+          setTimeout(function () { $("sankalpaClose").focus(); }, 40);
+        }
+        function closeSankalpaModal() {
+          if (!sankalpaModalOpen) return;
+          sankalpaModalOpen = false;
+          $("sankalpaModal").hidden = true;
+          document.body.style.overflow = "";
+          $("sankalpaButton").focus();
+        }
+        $("sankalpaButton").addEventListener("click", openSankalpaModal);
+        $("sankalpaClose").addEventListener("click", closeSankalpaModal);
+        $("sankalpaBackdrop").addEventListener("click", closeSankalpaModal);
+        document.addEventListener("keydown", function (event) {
+          if (sankalpaModalOpen && event.key === "Escape") {
+            event.preventDefault(); closeSankalpaModal();
+          }
+        });
+        $("sankalpaCopy").addEventListener("click", function () {
+          var msg = $("sankalpaCopyMsg");
+          function done(ok) {
+            msg.textContent = ok ? L().sankalpaCopied : L().sankalpaCopyFailed;
+            msg.hidden = false;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(sankalpaPlainText).then(function () { done(true); },
+              function () { done(false); });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = sankalpaPlainText;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+        // Exposed for verification of the calculation.
+        window.__sandhyaSankalpa = function (ms) {
+          var data = sankalpaData(ms == null ? Date.now() : ms);
+          return { data: data, en: sankalpaLines(data, "en").map(skLineText),
+                   kn: sankalpaLines(data, "kn").map(skLineText),
+                   te: sankalpaLines(data, "te").map(skLineText) };
+        };
 
         applyStaticText();
         render();
