@@ -303,9 +303,7 @@
       }
       .date-line strong { color: var(--text); font-weight: 600; }
       .tz-line {
-        border: 1px solid var(--line); border-radius: 999px;
-        padding: 1px 10px; font-size: 12.5px; font-weight: 600;
-        color: var(--accent); background: var(--accent-soft);
+        margin: 10px 0 0; font-size: 13.5px; color: var(--muted);
         overflow-wrap: anywhere;
       }
       .status {
@@ -327,7 +325,7 @@
       .status-range { margin: 0; font-size: 18px; font-weight: 500; }
       .status-note { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
 
-      .countdown { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+      .countdown { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
       .countdown-label { margin: 0; font-size: 14px; color: var(--muted); }
       .countdown-value {
         margin: 2px 0 0;
@@ -481,7 +479,6 @@
       <p class="date-line">
         <strong id="todayLine">—</strong>
         <span id="clockLine" aria-label="Current time"></span>
-        <span class="tz-line" id="tzLine"></span>
       </p>
 
       <section class="status" id="statusBox" aria-labelledby="statusTitle">
@@ -513,6 +510,7 @@
           </div>
         </div>
         <p class="fact-footnote" id="factFootnote">* 5 minutes before</p>
+        <p class="tz-line" id="tzLine"></p>
       </section>
 
       <section class="day" aria-labelledby="todayHead">
@@ -543,7 +541,7 @@
         <p id="methodP4"></p>
       </section>
 
-      <footer class="build-footer" id="buildFooter">Build 2026.12.20-11 · Sandhya Kaala</footer>
+      <footer class="build-footer" id="buildFooter">Build 2026.12.20-12 · Sandhya Kaala</footer>
     </main>
 
 
@@ -651,7 +649,7 @@
         </div>
 
         <p class="tz-note" id="tzNote">All times are shown in the selected place's time zone.</p>
-        <p class="build-note" id="buildNote">Build 2026.12.20-11 · offline place list built into the app (108,311 places)</p>
+        <p class="build-note" id="buildNote">Build 2026.12.20-12 · offline place list built into the app (108,311 places)</p>
       </div>
     </div>
 
@@ -111946,7 +111944,7 @@ dPFDeaFQgEXU
             findingName: "Finding the place name…",
             nameNotFound: "No place name was found for these coordinates.",
             searchCredit: "Place data: GeoNames (CC BY 4.0) and © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-11 · offline place list built into the app (108,311 places)",
+            buildNote: "Build 2026.12.20-12 · offline place list built into the app (108,311 places)",
             langName: "English",
             chooseLanguage: "Choose language",
             changeLanguage: "Change language",
@@ -112061,7 +112059,7 @@ dPFDeaFQgEXU
             findingName: "ಸ್ಥಳದ ಹೆಸರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಿದ್ದೇನೆ…",
             nameNotFound: "ಈ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಕ್ಕೆ ಸ್ಥಳದ ಹೆಸರು ಸಿಗಲಿಲ್ಲ.",
             searchCredit: "ಸ್ಥಳ ಮಾಹಿತಿ: GeoNames (CC BY 4.0) ಮತ್ತು © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-11 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
+            buildNote: "Build 2026.12.20-12 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
             langName: "ಕನ್ನಡ",
             chooseLanguage: "ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
             changeLanguage: "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
@@ -112176,7 +112174,7 @@ dPFDeaFQgEXU
             findingName: "స్థలం పేరు కనుగొంటున్నాను…",
             nameNotFound: "ఈ అక్షాంశ-రేఖాంశాలకు స్థలం పేరు దొరకలేదు.",
             searchCredit: "స్థల సమాచారం: GeoNames (CC BY 4.0) మరియు © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-11 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
+            buildNote: "Build 2026.12.20-12 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
             langName: "తెలుగు",
             chooseLanguage: "భాషను ఎంచుకోండి",
             changeLanguage: "భాష మార్చండి",
