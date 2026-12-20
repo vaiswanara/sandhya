@@ -302,9 +302,15 @@
         color: var(--muted); font-size: 14px; margin: 0 0 14px;
       }
       .date-line strong { color: var(--text); font-weight: 600; }
+      .status-head {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        gap: 12px;
+      }
+      .status-head-main { min-width: 0; }
       .tz-line {
-        margin: 10px 0 0; font-size: 13.5px; color: var(--muted);
-        overflow-wrap: anywhere;
+        margin: 2px 0 0; font-size: 12.5px; color: var(--muted);
+        text-align: right; overflow-wrap: anywhere; flex: 0 1 auto;
+        max-width: 45%;
       }
       .status {
         border: 1.5px solid var(--line-strong);
@@ -482,8 +488,13 @@
       </p>
 
       <section class="status" id="statusBox" aria-labelledby="statusTitle">
-        <p class="status-label" id="statusLabel">Current status</p>
-        <h1 id="statusTitle">Calculating times…</h1>
+        <div class="status-head">
+          <div class="status-head-main">
+            <p class="status-label" id="statusLabel">Current status</p>
+            <h1 id="statusTitle">Calculating times…</h1>
+          </div>
+          <p class="tz-line" id="tzLine"></p>
+        </div>
         <p class="status-note" id="statusNote"></p>
 
         <div class="countdown">
@@ -509,8 +520,7 @@
             <p class="fact-value" id="factEnd">—</p>
           </div>
         </div>
-        <p class="fact-footnote" id="factFootnote">* 5 minutes before</p>
-        <p class="tz-line" id="tzLine"></p>
+        <p class="fact-footnote" id="factFootnote">* 10 minutes before</p>
       </section>
 
       <section class="day" aria-labelledby="todayHead">
@@ -541,7 +551,7 @@
         <p id="methodP4"></p>
       </section>
 
-      <footer class="build-footer" id="buildFooter">Build 2026.12.20-12 · Sandhya Kaala</footer>
+      <footer class="build-footer" id="buildFooter">Build 2026.12.20-13 · Sandhya Kaala</footer>
     </main>
 
 
@@ -649,7 +659,7 @@
         </div>
 
         <p class="tz-note" id="tzNote">All times are shown in the selected place's time zone.</p>
-        <p class="build-note" id="buildNote">Build 2026.12.20-12 · offline place list built into the app (108,311 places)</p>
+        <p class="build-note" id="buildNote">Build 2026.12.20-13 · offline place list built into the app (108,311 places)</p>
       </div>
     </div>
 
@@ -111944,7 +111954,7 @@ dPFDeaFQgEXU
             findingName: "Finding the place name…",
             nameNotFound: "No place name was found for these coordinates.",
             searchCredit: "Place data: GeoNames (CC BY 4.0) and © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-12 · offline place list built into the app (108,311 places)",
+            buildNote: "Build 2026.12.20-13 · offline place list built into the app (108,311 places)",
             langName: "English",
             chooseLanguage: "Choose language",
             changeLanguage: "Change language",
@@ -111962,7 +111972,7 @@ dPFDeaFQgEXU
             next: "Next Sandhya",
             alertArrived: "Alert time has arrived",
             alertFact: "Alert Time",
-            alertFootnote: "* 5 minutes before",
+            alertFootnote: "* 10 minutes before",
             startFact: "Sandhya Starts",
             midFact: "Midpoint",
             endFact: "Sandhya Ends",
@@ -111972,7 +111982,7 @@ dPFDeaFQgEXU
             method: [
               "By the Traditional Ghati method in e-Jataka: Pratah Sandhya begins 48 minutes before sunrise and continues until 24 minutes after sunrise. Madhyahnikam begins 36 minutes before solar noon and continues until 36 minutes after solar noon; solar noon is the midpoint between sunrise and sunset. Sayam Sandhya begins 24 minutes before sunset and continues until 48 minutes after sunset.",
               "The remaining time above counts down first to the start of the Sandhya, then to sunrise / solar noon / sunset, and then to the completion of the Sandhya window. As soon as one Sandhya completes, the next one is shown.",
-              "An alert time 5 minutes before the start is shown only for Pratah and Sayam Sandhyas; there is no alert for Madhyahnikam. WhatsApp reminders are arranged separately."
+              "Push notifications are sent 10 minutes before Pratah and Sayam Sandhya begin; there is no alert for Madhyahnikam. Tap the bell icon at the top to enable alerts for the selected place."
             ],
             nowTag: "Now",
             nextTag: "Next",
@@ -112059,7 +112069,7 @@ dPFDeaFQgEXU
             findingName: "ಸ್ಥಳದ ಹೆಸರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತಿದ್ದೇನೆ…",
             nameNotFound: "ಈ ಅಕ್ಷಾಂಶ-ರೇಖಾಂಶಕ್ಕೆ ಸ್ಥಳದ ಹೆಸರು ಸಿಗಲಿಲ್ಲ.",
             searchCredit: "ಸ್ಥಳ ಮಾಹಿತಿ: GeoNames (CC BY 4.0) ಮತ್ತು © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-12 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
+            buildNote: "Build 2026.12.20-13 · offline ಸ್ಥಳ ಪಟ್ಟಿ app ನಲ್ಲೇ ಇದೆ (108,311 ಸ್ಥಳಗಳು)",
             langName: "ಕನ್ನಡ",
             chooseLanguage: "ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
             changeLanguage: "ಭಾಷೆ ಬದಲಾಯಿಸಿ",
@@ -112077,7 +112087,7 @@ dPFDeaFQgEXU
             next: "ಮುಂದಿನ ಸಂಧ್ಯಾ",
             alertArrived: "ಎಚ್ಚರಿಕೆ ಸಮಯ ಬಂದಿದೆ",
             alertFact: "ಎಚ್ಚರಿಕೆ ಸಮಯ",
-            alertFootnote: "* 5 ನಿಮಿಷಗಳ ಮೊದಲು",
+            alertFootnote: "* 10 ನಿಮಿಷಗಳ ಮೊದಲು",
             startFact: "ಸಂಧ್ಯಾ ಪ್ರಾರಂಭ",
             midFact: "ಮಧ್ಯ ಸಮಯ",
             endFact: "ಸಂಧ್ಯಾ ಮುಕ್ತಾಯ",
@@ -112087,7 +112097,7 @@ dPFDeaFQgEXU
             method: [
               "e-Jataka ದಲ್ಲಿನ Traditional Ghati ಪದ್ಧತಿಯ ಪ್ರಕಾರ: ಪ್ರಾತಃ ಸಂಧ್ಯಾ ಸೂರ್ಯೋದಯಕ್ಕೆ 48 ನಿಮಿಷಗಳ ಮೊದಲು ಪ್ರಾರಂಭವಾಗಿ, ಸೂರ್ಯೋದಯದ ನಂತರ 24 ನಿಮಿಷಗಳವರೆಗೆ ಇರುತ್ತದೆ. ಮಾಧ್ಯಾಹ್ನಿಕ ಸೌರ ಮಧ್ಯಾಹ್ನಕ್ಕೆ 36 ನಿಮಿಷಗಳ ಮೊದಲು ಪ್ರಾರಂಭವಾಗಿ, ಸೌರ ಮಧ್ಯಾಹ್ನದ ನಂತರ 36 ನಿಮಿಷಗಳವರೆಗೆ ಇರುತ್ತದೆ; ಸೌರ ಮಧ್ಯಾಹ್ನ ಎಂದರೆ ಸೂರ್ಯೋದಯ ಮತ್ತು ಸೂರ್ಯಾಸ್ತಗಳ ಮಧ್ಯಬಿಂದು. ಸಾಯಂ ಸಂಧ್ಯಾ ಸೂರ್ಯಾಸ್ತಕ್ಕೆ 24 ನಿಮಿಷಗಳ ಮೊದಲು ಪ್ರಾರಂಭವಾಗಿ, ಸೂರ್ಯಾಸ್ತದ ನಂತರ 48 ನಿಮಿಷಗಳವರೆಗೆ ಇರುತ್ತದೆ.",
               "ಮೇಲಿನ ಉಳಿದ ಸಮಯವು ಮೊದಲು ಸಂಧ್ಯಾ ಪ್ರಾರಂಭಕ್ಕೆ, ಪ್ರಾರಂಭವಾದ ನಂತರ ಸೂರ್ಯೋದಯ / ಸೌರ ಮಧ್ಯಾಹ್ನ / ಸೂರ್ಯಾಸ್ತಕ್ಕೆ, ನಂತರ ಸಂಧ್ಯಾ ಸಮಯ ಪೂರ್ಣಗೊಳ್ಳುವುದಕ್ಕೆ ತೋರಿಸಲಾಗುತ್ತದೆ. ಒಂದು ಸಂಧ್ಯಾ ಪೂರ್ಣಗೊಂಡ ತಕ್ಷಣ ಮುಂದಿನ ಸಂಧ್ಯಾ ತೋರಿಸಲಾಗುತ್ತದೆ.",
-              "ಪ್ರಾತಃ ಮತ್ತು ಸಾಯಂ ಸಂಧ್ಯಾಗಳಿಗೆ ಮಾತ್ರ ಪ್ರಾರಂಭಕ್ಕೆ 5 ನಿಮಿಷಗಳ ಮೊದಲು ಎಚ್ಚರಿಕೆ ಸಮಯ ತೋರಿಸಲಾಗುತ್ತದೆ; ಮಾಧ್ಯಾಹ್ನಿಕಕ್ಕೆ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ. WhatsApp ಮೂಲಕ ನೆನಪಿಸುವುದು ಪ್ರತ್ಯೇಕವಾಗಿ ಏರ್ಪಡಿಸಲಾಗಿದೆ."
+              "ಪ್ರಾತಃ ಮತ್ತು ಸಾಯಂ ಸಂಧ್ಯಾ ಪ್ರಾರಂಭಕ್ಕೆ 10 ನಿಮಿಷಗಳ ಮೊದಲು push ಸೂಚನೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ; ಮಾಧ್ಯಾಹ್ನಿಕಕ್ಕೆ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ. ಆಯ್ಕೆಮಾಡಿದ ಸ್ಥಳಕ್ಕೆ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಮೇಲಿನ ಗಂಟೆ ಚಿಹ್ನೆಯನ್ನು ಒತ್ತಿ."
             ],
             nowTag: "ಈಗ",
             nextTag: "ಮುಂದಿನದು",
@@ -112174,7 +112184,7 @@ dPFDeaFQgEXU
             findingName: "స్థలం పేరు కనుగొంటున్నాను…",
             nameNotFound: "ఈ అక్షాంశ-రేఖాంశాలకు స్థలం పేరు దొరకలేదు.",
             searchCredit: "స్థల సమాచారం: GeoNames (CC BY 4.0) మరియు © OpenStreetMap contributors",
-            buildNote: "Build 2026.12.20-12 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
+            buildNote: "Build 2026.12.20-13 · offline స్థలాల జాబితా app లోనే ఉంది (108,311 స్థలాలు)",
             langName: "తెలుగు",
             chooseLanguage: "భాషను ఎంచుకోండి",
             changeLanguage: "భాష మార్చండి",
@@ -112192,7 +112202,7 @@ dPFDeaFQgEXU
             next: "తదుపరి సంధ్య",
             alertArrived: "హెచ్చరిక సమయం వచ్చింది",
             alertFact: "హెచ్చరిక సమయం",
-            alertFootnote: "* 5 నిమిషాల ముందు",
+            alertFootnote: "* 10 నిమిషాల ముందు",
             startFact: "సంధ్య ప్రారంభం",
             midFact: "మధ్య సమయం",
             endFact: "సంధ్య ముగింపు",
@@ -112202,7 +112212,7 @@ dPFDeaFQgEXU
             method: [
               "e-Jataka లోని Traditional Ghati పద్ధతి ప్రకారం: ప్రాతః సంధ్య సూర్యోదయానికి 48 నిమిషాల ముందు ప్రారంభమై, సూర్యోదయం తరువాత 24 నిమిషాల వరకు ఉంటుంది. మాధ్యాహ్నికం సౌర మధ్యాహ్నానికి 36 నిమిషాల ముందు ప్రారంభమై, సౌర మధ్యాహ్నం తరువాత 36 నిమిషాల వరకు ఉంటుంది; సౌర మధ్యాహ్నం అంటే సూర్యోదయం, సూర్యాస్తమయాల మధ్య బిందువు. సాయం సంధ్య సూర్యాస్తమయానికి 24 నిమిషాల ముందు ప్రారంభమై, సూర్యాస్తమయం తరువాత 48 నిమిషాల వరకు ఉంటుంది.",
               "పై మిగిలిన సమయం ముందుగా సంధ్య ప్రారంభానికి, ప్రారంభమైన తరువాత సూర్యోదయం / సౌర మధ్యాహ్నం / సూర్యాస్తమయానికి, ఆ తరువాత సంధ్యా సమయం పూర్తి కావడానికి చూపబడుతుంది. ఒక సంధ్య పూర్తయిన వెంటనే తదుపరి సంధ్య చూపబడుతుంది.",
-              "ప్రాతః, సాయం సంధ్యలకు మాత్రమే ప్రారంభానికి 5 నిమిషాల ముందు హెచ్చరిక సమయం చూపబడుతుంది; మాధ్యాహ్నికానికి హెచ్చరిక లేదు. WhatsApp ద్వారా గుర్తుచేయడం ప్రత్యేకంగా ఏర్పాటు చేయబడింది."
+              "ప్రాతః, సాయం సంధ్య ప్రారంభానికి 10 నిమిషాల ముందు push నోటిఫికేషన్ పంపబడుతుంది; మాధ్యాహ్నికానికి హెచ్చరిక లేదు. ఎంచుకున్న ప్రదేశానికి హెచ్చరికలు ఆన్ చేయడానికి పైన ఉన్న bell icon నొక్కండి."
             ],
             nowTag: "ఇప్పుడు",
             nextTag: "తదుపరి",
@@ -112953,7 +112963,7 @@ dPFDeaFQgEXU
           var pratah = {
             kind: "pratah",
             start: sun.sunrise - 48 * MIN, midpoint: sun.sunrise,
-            end: sun.sunrise + 24 * MIN, alert: sun.sunrise - 53 * MIN
+            end: sun.sunrise + 24 * MIN, alert: sun.sunrise - 58 * MIN
           };
           var madhyah = {
             kind: "madhyah",
@@ -112963,7 +112973,7 @@ dPFDeaFQgEXU
           var sayam = {
             kind: "sayam",
             start: sun.sunset - 24 * MIN, midpoint: sun.sunset,
-            end: sun.sunset + 48 * MIN, alert: sun.sunset - 29 * MIN
+            end: sun.sunset + 48 * MIN, alert: sun.sunset - 34 * MIN
           };
           return {
             ymd: ymd, sunrise: sun.sunrise, sunset: sun.sunset, solarNoon: solarNoon,
@@ -113184,7 +113194,7 @@ dPFDeaFQgEXU
 
           $("todayLine").textContent = dateLabel(today.ymd);
           $("clockLine").textContent = "· " + fmtClockSeconds(nowMs);
-          var tzText = s.tzWord + ": " + tzFullLabel(nowMs);
+          var tzText = tzFullLabel(nowMs);
           $("tzLine").textContent = tzText;
           if (tzText !== lastTzText) {
             lastTzText = tzText;
@@ -113955,7 +113965,7 @@ dPFDeaFQgEXU
     </script>
     <script>
     /* Sandhya Kaala alerts: Web Push via the sandhya-alerts Worker.
-       Pratah/Sayam notification 5 minutes before start, for the
+       Pratah/Sayam notification 10 minutes before start, for the
        selected place. Place/language are read from the app's own
        saved state; changing either while subscribed updates the
        subscription on the Worker. */
@@ -113965,7 +113975,7 @@ dPFDeaFQgEXU
       var STR = {
         en: {
           button: "Alerts", title: "Sandhya alerts", close: "Close",
-          desc: "Get a notification 5 minutes before Pratah and Sayam Sandhyavandanam starts, for the selected place.",
+          desc: "Get a notification 10 minutes before Pratah and Sayam Sandhyavandanam starts, for the selected place.",
           enable: "Enable alerts", disable: "Disable alerts", test: "Send test",
           on: "Alerts are on for this place.", off: "Alerts are off.",
           working: "Please wait…",
@@ -113979,7 +113989,7 @@ dPFDeaFQgEXU
         },
         kn: {
           button: "ಎಚ್ಚರಿಕೆ", title: "ಸಂಧ್ಯಾ ಎಚ್ಚರಿಕೆಗಳು", close: "ಮುಚ್ಚಿ",
-          desc: "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಥಳಕ್ಕೆ ಪ್ರಾತಃ ಮತ್ತು ಸಾಯಂ ಸಂಧ್ಯಾವಂದನಂ ಪ್ರಾರಂಭವಾಗುವ 5 ನಿಮಿಷಗಳ ಮೊದಲು ಸೂಚನೆ ಪಡೆಯಿರಿ.",
+          desc: "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಥಳಕ್ಕೆ ಪ್ರಾತಃ ಮತ್ತು ಸಾಯಂ ಸಂಧ್ಯಾವಂದನಂ ಪ್ರಾರಂಭವಾಗುವ 10 ನಿಮಿಷಗಳ ಮೊದಲು ಸೂಚನೆ ಪಡೆಯಿರಿ.",
           enable: "ಎಚ್ಚರಿಕೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ", disable: "ಎಚ್ಚರಿಕೆಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ", test: "ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿ",
           on: "ಈ ಸ್ಥಳಕ್ಕೆ ಎಚ್ಚರಿಕೆಗಳು ಸಕ್ರಿಯವಾಗಿವೆ.", off: "ಎಚ್ಚರಿಕೆಗಳು ನಿಷ್ಕ್ರಿಯವಾಗಿವೆ.",
           working: "ದಯವಿಟ್ಟು ಕಾಯಿರಿ…",
@@ -113993,7 +114003,7 @@ dPFDeaFQgEXU
         },
         te: {
           button: "హెచ్చరిక", title: "సంధ్యా హెచ్చరికలు", close: "మూసివేయండి",
-          desc: "ఎంచుకున్న ప్రదేశానికి ప్రాతః, సాయం సంధ్యావందనం ప్రారంభమయ్యే 5 నిమిషాల ముందు నోటిఫికేషన్ పొందండి.",
+          desc: "ఎంచుకున్న ప్రదేశానికి ప్రాతః, సాయం సంధ్యావందనం ప్రారంభమయ్యే 10 నిమిషాల ముందు నోటిఫికేషన్ పొందండి.",
           enable: "హెచ్చరికలు ప్రారంభించండి", disable: "హెచ్చరికలు ఆపండి", test: "పరీక్ష పంపండి",
           on: "ఈ ప్రదేశానికి హెచ్చరికలు ప్రారంభమయ్యాయి.", off: "హెచ్చరికలు ఆపివేయబడ్డాయి.",
           working: "దయచేసి వేచి ఉండండి…",
