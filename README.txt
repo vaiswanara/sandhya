@@ -1,5 +1,5 @@
 Sandhya Kaala - Standalone PWA
-Build 2026.12.20-2
+Build 2026.12.20-6
 
 Files:
 - index.html
@@ -20,3 +20,9 @@ Notes:
 - No login is required.
 - After the first successful load, the app shell and offline place list are cached for offline use.
 - Location permission is requested only when the user taps Use my current location.
+- Alerts: tap the Alerts button to enable Pratah/Sayam notifications
+  (5 minutes before start) for the selected place, send a test, or
+  disable them. On iPhone the app must be installed to the Home
+  Screen (iOS 16.4+) for notifications. Alert delivery uses the
+  sandhya-alerts Cloudflare Worker; only the push subscription,
+  place coordinates, time zone and language are sent to it.
