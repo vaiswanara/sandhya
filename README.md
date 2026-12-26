@@ -4,7 +4,7 @@
 
 - **Live app:** https://kaala.pages.dev
 - **Repository:** https://github.com/vaiswanara/sandhya
-- **Current build:** 2026.12.26-22
+- **Current build:** 2026.12.26-23
 - **Languages:** English (default) · ಕನ್ನಡ · తెలుగు
 
 Sandhya Kaala (ಸಂಧ್ಯಾ ಕಾಲ / సంధ్యా కాలం) is a free, simple Progressive Web App (PWA) that shows the three daily Sandhya windows for any place in the world, counts down to the next phase, and can alert you **10 minutes before** each Sandhya begins — by app push notification and/or by calendar subscription (Apple Calendar / Google Calendar).
@@ -344,6 +344,7 @@ All builds below are from **20 December 2026**, the day the app was created, ref
 | 2026.12.20-19 | Sankalpa title centered, standard current Yoga, sunrise-based Vaara |
 | 2026.12.25-21 | Sankalpa ayana from sidereal Sun (Dakshinayana until Makara Sankranti) |
 | 2026.12.26-22 | Globe icon in header linking to vaiswanara.com (opens in a new tab); compact mobile header |
+| 2026.12.26-23 | Open Graph / Twitter preview tags with 1200×630 logo image (`og-image.jpg`) for WhatsApp/Twitter link previews |
 | 2026.12.20-20 | Splash screen on app open (white background, logo, “Sandhya Kaala”, ~1.5 s fade) |
 
 Earlier the same day, the app began as a Muse Space (“Sandhyavandana”), gained the phased countdown and Madhyahnikam display, trilingual tabs, the name **Sandhya Kaala** with English default, place picker, OpenStreetMap search/map, a clean popup UI, and an offline place list — then became a standalone installable PWA at kaala.pages.dev.
